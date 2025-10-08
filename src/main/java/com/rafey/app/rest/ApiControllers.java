@@ -1,24 +1,30 @@
 package com.rafey.app.rest;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
+import static jdk.dynalink.linker.support.Guards.isNull;
 
+@RestController
+//@RequiredArgsConstructor
+@RequestMapping("/api/")
 public class ApiControllers {
 
-    @Autowired
-    private UserRepo userRepo;
+@Autowired
+    private  UserRepo userRepo;
 
-    @GetMapping ("/")
+    @GetMapping ("")
     public String getPage()
     {
       return "Welcome";
     }
 
-    @GetMapping("/users")
+    @GetMapping("users")
     public List<User> getUsers()
     {
         return userRepo.findAll();
@@ -41,11 +47,12 @@ public class ApiControllers {
         return "updated...";
     }
     @DeleteMapping("delete/{id}")
-    public String deleteUser(@PathVariable Long id)
+    public ResponseEntity<res> deleteUser(@PathVariable Long id)
     {
+        if (id==null)
+        return new ResponseEntity<>(new res("Missing Fields",1), HttpStatus.BAD_REQUEST);
         User deleteUser = userRepo.findById(id).get();
         userRepo.delete(deleteUser);
-        return "Delete user with the id: "+id;
-
+        return new ResponseEntity<>(new res("Deleted",0), HttpStatus.BAD_REQUEST);
     }
 }
