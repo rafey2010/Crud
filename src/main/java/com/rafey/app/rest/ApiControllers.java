@@ -30,7 +30,7 @@ public class ApiControllers {
     public ResponseEntity<Res> saveUser(@RequestBody User user)
     {
         if (user.getFirstName()==null || user.getFirstName().isBlank())
-            return new ResponseEntity<>(new Res("Missing Fields",1), HttpStatus.BAD_REQUEST);
+           return new ResponseEntity<>(new Res("Missing Fields",1), HttpStatus.BAD_REQUEST);
         userRepo.save(user);
         return new ResponseEntity<>(new Res("Success",0), HttpStatus.CREATED);
     }
