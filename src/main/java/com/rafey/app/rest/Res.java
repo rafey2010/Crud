@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class res {
+public class Res {
     private String  res;
     private Integer status;
 }

@@ -1,27 +1,24 @@
 package com.rafey.app.rest;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static jdk.dynalink.linker.support.Guards.isNull;
-
 @RestController
-//@RequiredArgsConstructor
+@RequiredArgsConstructor
 @RequestMapping("/api/")
 public class ApiControllers {
 
-@Autowired
-    private  UserRepo userRepo;
+
+    private final UserRepo userRepo;
 
     @GetMapping ("")
-    public String getPage()
+    public Res getPage()
     {
-      return "Welcome";
+      return new Res("Welcome",0) ;
     }
 
     @GetMapping("users")
@@ -30,10 +27,12 @@ public class ApiControllers {
         return userRepo.findAll();
     }
     @PostMapping("save")
-    public String saveUser(@RequestBody User user)
+    public ResponseEntity<Res> saveUser(@RequestBody User user)
     {
+        if (user.getFirstName()==null || user.getFirstName().isBlank())
+            return new ResponseEntity<>(new Res("Missing Fields",1), HttpStatus.BAD_REQUEST);
         userRepo.save(user);
-        return "saved...";
+        return new ResponseEntity<>(new Res("Success",0), HttpStatus.CREATED);
     }
     @PutMapping("update/{id}")
     public String updateUser(@PathVariable Long id,@RequestBody User user)
@@ -47,12 +46,11 @@ public class ApiControllers {
         return "updated...";
     }
     @DeleteMapping("delete/{id}")
-    public ResponseEntity<res> deleteUser(@PathVariable Long id)
+    public ResponseEntity<Res> deleteUser(@PathVariable Long id)
     {
-        if (id==null)
-        return new ResponseEntity<>(new res("Missing Fields",1), HttpStatus.BAD_REQUEST);
+
         User deleteUser = userRepo.findById(id).get();
         userRepo.delete(deleteUser);
-        return new ResponseEntity<>(new res("Deleted",0), HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(new Res("Deleted",0), HttpStatus.BAD_REQUEST);
     }
 }
