@@ -24,7 +24,13 @@ public class ApiControllers {
     @GetMapping("users")
     public List<User> getUsers()
     {
-        return userRepo.findAll();
+        return userRepo.getAllUsers();
+    }
+
+    @GetMapping("select")
+    public List<User> getSpecificUsers()
+    {
+        return userRepo.getSpecificUsers(20);
     }
     @PostMapping("save")
     public ResponseEntity<Res> saveUser(@RequestBody User user)
